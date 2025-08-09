@@ -114,7 +114,7 @@ const Products = () => {
               key={product.id}
               className="col-md-4 col-sm-6 col-xs-8 col-12 mb-4"
             >
-              <div className="card text-center h-100" key={product.id}>
+              <div className="card text-center h-100">
                 <img
                   className="card-img-top p-3"
                   src={product.image}
@@ -128,11 +128,16 @@ const Products = () => {
                   <p className="card-text">
                     {product.description.substring(0, 90)}...
                   </p>
+                  {/* Add variant selection */}
+                  <select className="form-select mb-3" defaultValue="default">
+                    <option value="default" disabled>Select Size</option>
+                    <option value="S">Small</option>
+                    <option value="M">Medium</option>
+                    <option value="L">Large</option>
+                  </select>
                 </div>
                 <ul className="list-group list-group-flush">
                   <li className="list-group-item lead">$ {product.price}</li>
-                  {/* <li className="list-group-item">Dapibus ac facilisis in</li>
-                    <li className="list-group-item">Vestibulum at eros</li> */}
                 </ul>
                 <div className="card-body">
                   <Link
@@ -141,15 +146,22 @@ const Products = () => {
                   >
                     Buy Now
                   </Link>
-                  <button
-                    className="btn btn-dark m-1"
-                    onClick={() => {
-                      toast.success("Added to cart");
-                      addProduct(product);
-                    }}
-                  >
-                    Add to Cart
-                  </button>
+                  {/* Add stock status check */}
+                  {product.rating.count > 0 ? (
+                    <button
+                      className="btn btn-dark m-1"
+                      onClick={() => {
+                        toast.success("Added to cart");
+                        addProduct(product);
+                      }}
+                    >
+                      Add to Cart
+                    </button>
+                  ) : (
+                    <button className="btn btn-secondary m-1" disabled>
+                      Out of Stock
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
